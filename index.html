@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahry Nazri Diwangga - Personal Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#EF4444',
+                        brandBlue: '#3B82F6',
+                        brandDark: '#0B0F17',
+                        brandCard: '#131B2E',
+                    },
+                    backgroundImage: {
+                        'gradient-rwb': 'linear-gradient(135deg, #EF4444 0%, #FFFFFF 50%, #3B82F6 100%)',
+                        'gradient-glow': 'radial-gradient(circle at center, rgba(59, 130, 246, 0.15) 0%, rgba(239, 68, 68, 0.15) 50%, transparent 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts (Inter & Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F17;
+            color: #F3F4F6;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Red White Blue Gradient Text Effect */
+        .text-gradient-rwb {
+            background: linear-gradient(135deg, #FF4D4D 0%, #FFFFFF 50%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .border-gradient-rwb {
+            border-image: linear-gradient(to right, #EF4444, #FFFFFF, #3B82F6) 1;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(19, 27, 46, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Glowing accents */
+        .glow-red {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
+        }
+        .glow-blue {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-brandBlue selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-brandDark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo / Brand -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brandRed via-white to-brandBlue p-[2px] flex items-center justify-center transition-transform group-hover:scale-105">
+                    <div class="w-full h-full bg-brandDark rounded-[10px] flex items-center justify-center">
+                        <span class="font-bold text-lg text-white font-heading">F</span>
+                    </div>
+                </div>
+                <span class="font-bold text-lg tracking-wider text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-brandRed group-hover:via-white group-hover:to-brandBlue transition-all">
+                    FAHRY<span class="text-brandBlue">.</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-300">
+                <a href="#home" class="hover:text-white transition-colors py-1 hover:border-b-2 hover:border-brandRed">Beranda</a>
+                <a href="#about" class="hover:text-white transition-colors py-1 hover:border-b-2 hover:border-white">Tentang & Kontak</a>
+                <a href="#skills" class="hover:text-white transition-colors py-1 hover:border-b-2 hover:border-brandBlue">Keahlian & Hobi</a>
+                <a href="#gallery" class="hover:text-white transition-colors py-1 hover:border-b-2 hover:border-brandRed">Galeri PC</a>
+            </nav>
+
+            <!-- CTA Header Button -->
+            <div class="hidden md:block">
+                <a href="https://wa.me/089684582314" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-white bg-gradient-to-r from-brandRed via-purple-600 to-brandBlue hover:opacity-90 transition-all duration-300 shadow-lg shadow-brandBlue/20 flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Hubungi Saya
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none p-2" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brandDark/95 border-b border-white/10 px-6 py-6 transition-all">
+            <nav class="flex flex-col gap-4 font-medium text-gray-300">
+                <a href="#home" class="mobile-link py-2 border-b border-white/5 hover:text-white">Beranda</a>
+                <a href="#about" class="mobile-link py-2 border-b border-white/5 hover:text-white">Tentang & Kontak</a>
+                <a href="#skills" class="mobile-link py-2 border-b border-white/5 hover:text-white">Keahlian & Hobi</a>
+                <a href="#gallery" class="mobile-link py-2 border-b border-white/5 hover:text-white">Galeri PC</a>
+                <a href="https://wa.me/089684582314" target="_blank" class="mt-2 text-center py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-brandRed to-brandBlue">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Hubungi Saya
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
+        <!-- Background Decorative Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brandRed/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brandBlue/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wider text-gray-300 uppercase">Hardware Specialist & PC Builder</span>
+            </div>
+
+            <!-- Main Heading with Red-White-Blue Gradient -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">
+                Halo, Saya <br class="sm:hidden" />
+                <span class="text-gradient-rwb">Fahry Nazri Diwangga</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-400 font-light leading-relaxed mb-10">
+                Seorang perakit komputer berpengalaman yang berdedikasi merancang, merakit, dan mengoptimalkan performa hardware PC desktop kustom sesuai kebutuhan performa gaming dan produktivitas tinggi.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#gallery" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-white bg-gradient-to-r from-brandRed via-gray-100 to-brandBlue text-gray-900 transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brandBlue/20 flex items-center justify-center gap-3 group">
+                    <span class="text-gray-900 font-bold">Lihat Galeri Perakitan</span>
+                    <i class="fa-solid fa-arrow-right text-gray-900 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-white border border-white/15 bg-white/5 hover:bg-white/10 backdrop-blur-md transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-id-card"></i> Informasi Kontak
+                </a>
+            </div>
+
+            <!-- Highlight Quick Badges -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8 border-t border-white/10">
+                <div class="p-3 rounded-lg bg-white/[0.02]">
+                    <p class="text-xs text-gray-400">Spesialisasi</p>
+                    <p class="font-semibold text-white text-sm sm:text-base mt-1">Rakit PC Desktop</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white/[0.02]">
+                    <p class="text-xs text-gray-400">Hobi Utama</p>
+                    <p class="font-semibold text-white text-sm sm:text-base mt-1">Gamer & Tech Enthusiast</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white/[0.02]">
+                    <p class="text-xs text-gray-400">Lokasi</p>
+                    <p class="font-semibold text-white text-sm sm:text-base mt-1">Blitar, Jawa Timur</p>
+                </div>
+                <div class="p-3 rounded-lg bg-white/[0.02]">
+                    <p class="text-xs text-gray-400">Status</p>
+                    <p class="font-semibold text-emerald-400 text-sm sm:text-base mt-1">Ready for Project</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & CONTACT SECTION -->
+    <section id="about" class="py-20 relative px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brandBlue mb-2">Profil Saya</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Informasi Pribadi & Kontak</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandRed via-white to-brandBlue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8 items-stretch">
+                <!-- Profile Summary Card -->
+                <div class="md:col-span-5 glass-card rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -top-12 -right-12 w-40 h-40 bg-brandRed/10 rounded-full blur-2xl group-hover:bg-brandRed/20 transition-all"></div>
+                    
+                    <div>
+                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-brandRed via-white to-brandBlue p-[2px] mb-6">
+                            <div class="w-full h-full bg-brandDark rounded-[14px] flex items-center justify-center">
+                                <i class="fa-solid fa-user-gear text-3xl text-brandBlue"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-2">Fahry Nazri Diwangga</h4>
+                        <p class="text-brandBlue font-medium text-sm mb-6">PC Assembler & Tech Enthusiast</p>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            Memiliki dedikasi tinggi dalam memahami arsitektur komponen komputer modern. Mampu memilih spesifikasi komponen yang seimbang (*no bottleneck*), melakukan manajemen kabel yang rapi, serta mengoptimalkan sistem pendingin dan performa sistem.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10">
+                        <div class="flex items-center gap-3 text-xs text-gray-400">
+                            <i class="fa-solid fa-location-dot text-brandRed"></i>
+                            <span>Sanan Kulon, Kabupaten Blitar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Contact Cards Grid -->
+                <div class="md:col-span-7 grid sm:grid-cols-2 gap-4">
+                    <!-- Email Card -->
+                    <a href="mailto:fahrinazri034@gmail.com" class="glass-card p-6 rounded-2xl flex flex-col justify-between transition-transform hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-brandRed/10 border border-brandRed/20 flex items-center justify-center text-brandRed mb-4">
+                                <i class="fa-solid fa-envelope text-xl"></i>
+                            </div>
+                            <span class="text-xs uppercase font-semibold text-gray-400 tracking-wider">Email Utama</span>
+                            <h5 class="text-white font-semibold text-base mt-1 break-all">fahrinazri034@gmail.com</h5>
+                        </div>
+                        <span class="mt-6 text-xs text-brandRed font-medium flex items-center gap-2">
+                            Kirim Pesan Email <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- Phone / Whatsapp Card -->
+                    <a href="https://wa.me/089684582314" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col justify-between transition-transform hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <span class="text-xs uppercase font-semibold text-gray-400 tracking-wider">Nomor HP / WhatsApp</span>
+                            <h5 class="text-white font-semibold text-base mt-1">089684582314</h5>
+                        </div>
+                        <span class="mt-6 text-xs text-emerald-400 font-medium flex items-center gap-2">
+                            Chat via WhatsApp <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- Address Card (Full width on sm) -->
+                    <div class="sm:col-span-2 glass-card p-6 rounded-2xl flex flex-col justify-between">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brandBlue/10 border border-brandBlue/20 flex items-center justify-center text-brandBlue shrink-0">
+                                <i class="fa-solid fa-house-chimney text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs uppercase font-semibold text-gray-400 tracking-wider">Alamat Rumah</span>
+                                <h5 class="text-white font-semibold text-base mt-1">Cerme Sanan Kulon, JL Brawijaya No. 1</h5>
+                                <p class="text-xs text-gray-400 mt-1">Kec. Sanankulon, Kabupaten Blitar, Jawa Timur</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
+                            <span><i class="fa-solid fa-map-pin text-brandRed mr-1"></i> Siap Melayani Perakitan Lokal</span>
+                            <span class="text-brandBlue font-medium">Buka Peta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS & HOBBY SECTION -->
+    <section id="skills" class="py-20 bg-brandDark/50 relative px-4 border-y border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brandRed mb-2">Minat & Keahlian</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Keterampilan & Hobi</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandRed via-white to-brandBlue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Skill Card: Rakit Komputer -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden border-l-4 border-l-brandRed">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-brandRed/15 text-brandRed flex items-center justify-center text-2xl font-bold">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-brandRed/20 text-brandRed uppercase tracking-wider">Keterampilan Utama</span>
+                    </div>
+
+                    <h4 class="text-2xl font-bold text-white mb-3">Rakit Komputer (PC Assembly)</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        Berkeahlian merakit komputer dari tingkat pemula hingga sistem kustom performa tinggi (High-End Gaming & Workstation). Memahami kecocokan socket, konsumsi daya PSU, hingga *airflow management*.
+                    </p>
+
+                    <!-- Key competencies checklist -->
+                    <div class="space-y-3 pt-4 border-t border-white/10 text-sm text-gray-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-brandRed"></i>
+                            <span>Pemilihan Komponen Seimbang (Processor, GPU, RAM, Motherboard)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-brandRed"></i>
+                            <span>Manajemen Kabel Rapi (*Clean Cable Management*)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-brandRed"></i>
+                            <span>Instalasi OS, Driver, Benchmark & Stress Test Performa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hobby Card: Bermain Game -->
+                <div class="glass-card rounded-2xl p-8 relative overflow-hidden border-l-4 border-l-brandBlue">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-brandBlue/15 text-brandBlue flex items-center justify-center text-2xl font-bold">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-brandBlue/20 text-brandBlue uppercase tracking-wider">Hobi & Passion</span>
+                    </div>
+
+                    <h4 class="text-2xl font-bold text-white mb-3">Bermain Game (Gaming)</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                        Antusias dalam dunia video game modern. Hobi bermain game memberikan wawasan mendalam mengenai kebutuhan hardware riil untuk menjalankan game AAA maupun esports pada FPS tinggi.
+                    </p>
+
+                    <!-- Gaming badges -->
+                    <div class="space-y-3 pt-4 border-t border-white/10 text-sm text-gray-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-trophy text-brandBlue"></i>
+                            <span>Game Genre: Esport Competitive & Open World Action</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-display text-brandBlue"></i>
+                            <span>Pengujian Performa Direct Hardware (FPS & Temperature Monitoring)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-users text-brandBlue"></i>
+                            <span>Aktif dalam Komunitas Gaming & Tech Hardware</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILL GALLERY (GALERI KETERAMPILAN) -->
+    <section id="gallery" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brandBlue mb-2">Dokumentasi Kerja</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Galeri Keterampilan Perakitan</h3>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto mt-3">Visualisasi tahapan dan hasil perakitan komputer kustom dengan standar kerapian tinggi.</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandRed via-white to-brandBlue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Gallery Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-56 bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <!-- SVG Custom Illustration PC Build -->
+                        <svg class="w-full h-full p-6 text-brandRed transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="250" fill="#0F172A"/>
+                            <!-- Case Outline -->
+                            <rect x="50" y="20" width="300" height="210" rx="12" stroke="#334155" stroke-width="4" fill="#1E293B"/>
+                            <!-- Motherboard -->
+                            <rect x="70" y="40" width="220" height="170" rx="6" fill="#0F172A" stroke="#EF4444" stroke-width="2"/>
+                            <!-- CPU Cooler Fan -->
+                            <circle cx="160" cy="110" r="35" stroke="#FFFFFF" stroke-width="3" fill="#1E293B"/>
+                            <circle cx="160" cy="110" r="15" fill="#EF4444"/>
+                            <!-- RAM Slots -->
+                            <rect x="220" y="70" width="8" height="60" rx="2" fill="#3B82F6"/>
+                            <rect x="235" y="70" width="8" height="60" rx="2" fill="#3B82F6"/>
+                            <!-- GPU -->
+                            <rect x="70" y="150" width="200" height="40" rx="6" fill="#3B82F6" opacity="0.8"/>
+                            <circle cx="110" cy="170" r="12" fill="#0F172A"/>
+                            <circle cx="170" cy="170" r="12" fill="#0F172A"/>
+                            <text x="200" y="175" fill="#FFFFFF" font-size="10" font-weight="bold">RGB GPU</text>
+                        </svg>
+                        <span class="absolute top-3 right-3 bg-brandRed/90 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                            Tahap 1
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h5 class="text-lg font-bold text-white mb-1">Pemasangan Processor & Cooler</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Pemasangan CPU Intel/AMD pada motherboard secara presisi, dilapisi pasta termal berkualitas dan cooler pendingin.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-56 bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <!-- SVG Custom Cable Management -->
+                        <svg class="w-full h-full p-6 text-brandBlue transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="250" fill="#0F172A"/>
+                            <rect x="50" y="20" width="300" height="210" rx="12" stroke="#334155" stroke-width="4" fill="#1E293B"/>
+                            <!-- Cable Routes -->
+                            <path d="M80 50 C 150 50, 150 180, 280 180" stroke="#EF4444" stroke-width="5" stroke-dasharray="6 6"/>
+                            <path d="M100 70 C 180 70, 180 190, 310 190" stroke="#FFFFFF" stroke-width="4"/>
+                            <path d="M120 90 C 200 90, 200 200, 320 200" stroke="#3B82F6" stroke-width="5"/>
+                            <!-- Cable Ties -->
+                            <rect x="180" y="120" width="12" height="24" rx="3" fill="#F59E0B"/>
+                            <rect x="230" y="150" width="12" height="24" rx="3" fill="#F59E0B"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 bg-white/90 text-gray-900 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                            Tahap 2
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h5 class="text-lg font-bold text-white mb-1">Management Kabel Rapi</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Penataan jalur kabel power & data di bagian belakang casing untuk estetika dan sirkulasi udara (*airflow*) maksimal.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-56 bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <!-- SVG Custom GPU Installation -->
+                        <svg class="w-full h-full p-6 stroke-white transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="250" fill="#0F172A"/>
+                            <rect x="50" y="20" width="300" height="210" rx="12" stroke="#334155" stroke-width="4" fill="#1E293B"/>
+                            <!-- GPU Board -->
+                            <rect x="80" y="90" width="240" height="80" rx="8" fill="#1E293B" stroke="#3B82F6" stroke-width="3"/>
+                            <!-- Triple Fans -->
+                            <circle cx="130" cy="130" r="24" fill="#0F172A" stroke="#EF4444" stroke-width="2"/>
+                            <circle cx="200" cy="130" r="24" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="270" cy="130" r="24" fill="#0F172A" stroke="#3B82F6" stroke-width="2"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 bg-brandBlue/90 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                            Tahap 3
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h5 class="text-lg font-bold text-white mb-1">Instalasi Kartu Grafis (GPU)</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Pemasangan GPU pada slot PCIe x16 utama dengan penopang anti-sag untuk keamanan komponen jangka panjang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-56 bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <!-- SVG Custom Finished PC -->
+                        <svg class="w-full h-full p-6 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="250" fill="#0F172A"/>
+                            <!-- Case Glass Panel -->
+                            <rect x="90" y="20" width="220" height="210" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+                            <path d="M100 30 L300 210" stroke="#FFFFFF" stroke-width="1" opacity="0.15"/>
+                            <!-- Internal RGB Illumination -->
+                            <circle cx="140" cy="70" r="18" fill="#EF4444" opacity="0.8"/>
+                            <circle cx="200" cy="70" r="18" fill="#FFFFFF" opacity="0.8"/>
+                            <circle cx="260" cy="70" r="18" fill="#3B82F6" opacity="0.8"/>
+                            <rect x="120" y="120" width="160" height="40" rx="4" fill="#3B82F6" opacity="0.6"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                            Selesai
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h5 class="text-lg font-bold text-white mb-1">Pengujian & Tuning BIOS/OS</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Pengujian XMP RAM, konfigurasi kurva fan BIOS, serta pengujian kestabilan suhu dan benchmark sistem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-56 bg-slate-900 overflow-hidden flex items-center justify-center">
+                        <!-- SVG Gaming Setup -->
+                        <svg class="w-full h-full p-6 transform group-hover:scale-105 transition-transform duration-500" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="250" fill="#0F172A"/>
+                            <!-- Monitor -->
+                            <rect x="70" y="30" width="260" height="140" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="4"/>
+                            <rect x="80" y="40" width="240" height="120" fill="#0284C7" opacity="0.3"/>
+                            <path d="M100 130 L160 80 L220 110 L300 60" stroke="#EF4444" stroke-width="3" fill="none"/>
+                            <!-- Stand -->
+                            <rect x="185" y="170" width="30" height="30" fill="#334155"/>
+                            <rect x="150" y="200" width="100" height="8" rx="2" fill="#475569"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 bg-purple-600 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">
+                            Setup
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h5 class="text-lg font-bold text-white mb-1">Setup Battlestation Gaming</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Integrasi PC terakit dengan peripheral gaming, monitor refresh rate tinggi, dan tata pencahayaan ambient.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-brandRed/10 via-transparent to-brandBlue/10">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-brandRed via-white to-brandBlue p-[2px] mb-4">
+                        <div class="w-full h-full bg-brandDark rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-wrench text-xl text-white"></i>
+                        </div>
+                    </div>
+                    <h5 class="text-lg font-bold text-white mb-2">Ingin Merakit PC Custom?</h5>
+                    <p class="text-xs text-gray-400 mb-6">Konsultasikan kebutuhan spesifikasi dan budget PC idaman Anda secara gratis.</p>
+                    <a href="https://wa.me/089684582314" target="_blank" class="px-6 py-2.5 rounded-full text-xs font-bold text-white bg-brandBlue hover:bg-blue-600 transition-colors">
+                        Konsultasi Sekarang
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black/80 border-t border-white/10 py-12 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Footer Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brandRed via-white to-brandBlue p-[2px]">
+                    <div class="w-full h-full bg-brandDark rounded-[6px] flex items-center justify-center">
+                        <span class="font-bold text-xs text-white">F</span>
+                    </div>
+                </div>
+                <span class="font-bold text-white text-sm tracking-wider">FAHRY NAZRI DIWANGGA</span>
+            </div>
+
+            <!-- Red-White-Blue Accent Line -->
+            <div class="h-0.5 w-32 bg-gradient-to-r from-brandRed via-white to-brandBlue rounded-full hidden md:block"></div>
+
+            <!-- Copyright -->
+            <p class="text-xs text-gray-500">
+                &copy; <span id="year"></span> Fahry Nazri Diwangga. Hosted on <span class="text-white font-medium">GitHub Pages</span>.
+            </p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Set dynamic current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
